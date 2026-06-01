@@ -73,6 +73,17 @@ class TestSuiteResultNLoggableFailures:
         )
         assert result.n_loggable_failures == 100
 
+    def test_negative_value_raises_validation_error(self) -> None:
+        """Setting n_loggable_failures to a negative value should raise a ValidationError."""
+        from pydantic import ValidationError
+
+        with pytest.raises(ValidationError):
+            SuiteResult(
+                results=[],
+                duration_ms=0,
+                n_loggable_failures=-1,
+            )
+
     def test_default_limit_in_console_output(self) -> None:
         """When defaults are used, the limit in __rich_console__ should be 20."""
         scenarios = [_make_failing_scenario(f"scenario_{i}") for i in range(25)]
